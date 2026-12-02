@@ -13,7 +13,7 @@ export const products: Product[] = [
     name: { mr: "आईची स्पेशल चकली", hi: "माँ की खास चकली", en: "Aai's Special Chakli" },
     shortDescription: { mr: "आईच्या हातची खास कुरकुरीत चकली, आमची ओळख.", hi: "माँ के हाथों से बनी खास कुरकुरी चकली, हमारी पहचान।", en: "Aai's signature crisp, hand-shaped chakli." },
     description: { mr: "पारंपरिक पद्धतीने घरी बनवलेली खमंग आणि कुरकुरीत चकली. आईच्या खास रेसिपीनुसार तयार केली जाते.", hi: "पारंपरिक तरीके से घर पर बनाई गई कुरकुरी और स्वादिष्ट चकली। माँ की खास रेसिपी से तैयार।", en: "Traditionally hand-made, crisp chakli prepared at home using Aai's own recipe." },
-    category: "dry-snack", image: "/images/chakli.jpg", variants: dryWeights([199, 399, null]), featured: true, available: true,
+    category: "dry-snack", image: "/images/chakli.jpg", variants: dryWeights([199, 399, 799]), featured: true, available: true,
     createdAt: "2026-11-02T00:00:00.000Z", updatedAt: "2026-12-02T00:00:00.000Z"
   },
   {
@@ -52,11 +52,11 @@ export const products: Product[] = [
   {
     id: "kothimbir", slug: "kothimbir-vadi",
     name: { mr: "कोथिंबीर वडी", hi: "धनिया वड़ी", en: "Kothimbir Vadi" },
-    shortDescription: { mr: "ताजी बनवलेली कोथिंबीर वडी.", hi: "ताज़ी बनी धनिया वड़ी।", en: "Freshly steamed and pan-fried coriander vadi." },
+    shortDescription: { mr: "लवकरच उपलब्ध.", hi: "जल्द उपलब्ध होगी।", en: "Coming soon." },
     description: { mr: "ताज्या कोथिंबिरीपासून बनवलेली वाफवून तळलेली वडी. प्री-ऑर्डरवर उपलब्ध.", hi: "ताज़े धनिये से बनी वड़ी, भाप में पकाकर हल्की तली जाती है। प्री-ऑर्डर पर उपलब्ध।", en: "Fresh coriander and gram-flour vadi, steamed and lightly fried. Available on pre-order." },
     category: "fresh-snack", image: "/images/kothimbir.jpg",
-    variants: [{ weight: "प्री-ऑर्डर", unit: "serving", price: null, available: true, stock: null }], featured: false, available: true,
-    createdAt: "2026-11-02T00:00:00.000Z", updatedAt: "2026-11-02T00:00:00.000Z"
+    variants: [{ weight: "प्री-ऑर्डर", unit: "serving", price: null, available: false, stock: null }], featured: false, available: false,
+    createdAt: "2026-11-02T00:00:00.000Z", updatedAt: "2026-12-02T00:00:00.000Z"
   }
 ];
 
