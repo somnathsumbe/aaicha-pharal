@@ -8,7 +8,7 @@ import styles from "./OrderDialog.module.scss";
 
 export default function OrderDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { lines, clear } = useCart();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const ref = useRef<HTMLDialogElement>(null);
   const [error, setError] = useState("");
 
@@ -40,7 +40,7 @@ export default function OrderDialog({ open, onClose }: { open: boolean; onClose:
       address,
       instructions: data.instructions?.trim() || undefined
     };
-    const url = buildWhatsAppUrl(buildOrderMessage(lines, customer));
+    const url = buildWhatsAppUrl(buildOrderMessage(lines, customer, locale));
     const win = window.open(url, "_blank");
     if (!win) window.location.href = url;
     clear();
