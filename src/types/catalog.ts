@@ -1,13 +1,12 @@
 export type Locale = "mr" | "hi" | "en";
-
 export type LocalizedText = Record<Locale, string>;
 
 export interface ProductVariant {
-  weight: string;       // e.g. "250g", "500g", "1kg", or "pre-order"
+  weight: string;
   unit: "g" | "kg" | "serving";
-  price: number | null; // null until the owner supplies a real price
+  price: number | null;
   available: boolean;
-  stock: number | null; // null = not tracked
+  stock: number | null;
 }
 
 export interface Product {
@@ -17,7 +16,7 @@ export interface Product {
   shortDescription: LocalizedText;
   description: LocalizedText;
   category: "dry-snack" | "sweet" | "fresh-snack";
-  image: string;          // path under /public/images
+  image: string;
   gallery?: string[];
   variants: ProductVariant[];
   ingredients?: LocalizedText;
@@ -52,9 +51,6 @@ export interface CartLine {
 export interface CustomerDetails {
   name: string;
   mobile: string;
-  society: string;
-  building: string;
-  flat: string;
-  address?: string;
+  address: string;
   instructions?: string;
 }
