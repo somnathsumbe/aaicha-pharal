@@ -35,7 +35,7 @@ export default function OrderDialog({ open, onClose }: { open: boolean; onClose:
 
     setError("");
     const customer: CustomerDetails = {
-      name: data.name.trim(),
+      name: (data.name ?? "").trim(),
       mobile,
       address,
       instructions: data.instructions?.trim() || undefined
