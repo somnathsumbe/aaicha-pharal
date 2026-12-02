@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CartLine } from "@/types/catalog";
+import { products } from "@/lib/products";
 
 interface CartContextValue {
   lines: CartLine[];
@@ -28,7 +29,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) setLines(JSON.parse(raw) as CartLine[]);
+      if (raw) {
+        const saved = JSON.parse(raw) as CartLine[];
+        const refreshed = saved.map((line) => {
+          const product = products.find((item) => item.id === line.productId);
+          const variant = product?.variants.find((item) => item.weight === line.variantWeight);
+          return variant ? { ...line, unitPrice: variant.price } : line;
+        });
+        setLines(refreshed);
+      }
     } catch {
       // Corrupt or inaccessible storage — start with an empty cart.
     } finally {
