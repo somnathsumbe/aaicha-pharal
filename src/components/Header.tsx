@@ -16,6 +16,7 @@ export default function Header() {
     { href: "/", label: t.nav.home },
     { href: "/products", label: t.nav.products },
     { href: "/story", label: t.nav.story },
+    { href: "/delivery", label: t.nav.delivery },
     { href: "/contact", label: t.nav.contact }
   ];
 
@@ -35,7 +36,7 @@ export default function Header() {
         </Link>
         <button
           className={`${styles.iconBtn} ${styles.menuBtn}`}
-          aria-label="मेनू उघडा"
+          aria-label={t.nav.home}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
         >
