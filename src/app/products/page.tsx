@@ -1,16 +1,14 @@
-import type { Metadata } from "next";
+"use client";
 import { products } from "@/lib/products";
 import ProductGrid from "@/components/ProductGrid";
-
-export const metadata: Metadata = {
-  title: "पदार्थ",
-  description: "आईची स्पेशल चकली, चिवडा, करंजी, बेसन लाडू, अळूवडी आणि कोथिंबीर वडी."
-};
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ProductsPage() {
+  const { t } = useLanguage();
   return (
     <section className="wrap" style={{ padding: "48px 0" }}>
-      <h1 style={{ color: "#8D1715", fontSize: "2rem", fontWeight: 800, marginBottom: 20 }}>आमचे पदार्थ</h1>
+      <h1 style={{ color: "#8D1715", fontSize: "2rem", fontWeight: 800, marginBottom: 12 }}>{t.product.productsTitle}</h1>
+      <p style={{ marginBottom: 24 }}>{t.pages.products}</p>
       <ProductGrid products={products} />
     </section>
   );

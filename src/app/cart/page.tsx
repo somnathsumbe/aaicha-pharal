@@ -25,10 +25,10 @@ export default function CartPage() {
                   {l.unitPrice != null && <span> — ₹{l.unitPrice}</span>}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                  <button aria-label="कमी करा" onClick={() => setQuantity(l.productId, l.variantWeight, l.quantity - 1)}>−</button>
+                  <button aria-label={t.cart.decrease} onClick={() => setQuantity(l.productId, l.variantWeight, l.quantity - 1)}>−</button>
                   <span>{l.quantity}</span>
-                  <button aria-label="वाढवा" onClick={() => setQuantity(l.productId, l.variantWeight, l.quantity + 1)}>+</button>
-                  <button aria-label="काढा" onClick={() => removeLine(l.productId, l.variantWeight)}>✕</button>
+                  <button aria-label={t.cart.increase} onClick={() => setQuantity(l.productId, l.variantWeight, l.quantity + 1)}>+</button>
+                  <button aria-label={t.cart.remove} onClick={() => removeLine(l.productId, l.variantWeight)}>✕</button>
                 </div>
               </li>
             ))}
